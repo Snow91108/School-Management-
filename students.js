@@ -1,21 +1,21 @@
-const express=require("express");
-const mongoose=require("mongoose");
-const route=express.Router();
+const express = require("express");
+const mongoose = require("mongoose");
+const router=express.Router();
 
 
 //Student Schema
-const studentSchema= new mongoose.Schema({
-    name:{type:string, required:true},
+const studentSchema= new Schema({
+    name:{type:String, required:true},
     class: String,
     regNo: Number
 },
 {timestamps: true});
 
-const Student =mongoose.models.Student ||mongoose.model("Student",studentSchema);
+const Student =models.Student ||models("Student",studentSchema);
 
 
 //Create
-route.post("/", async(req, res)=>{
+router.post("/", async(req, res)=>{
     try{
         const student= new Student(req.body);
         await student.save();
@@ -26,4 +26,44 @@ route.post("/", async(req, res)=>{
 });
 
 
+//Read all
+router.get("/",async(req,res)=>{
+    const students =await Student.find();
+    res.send(students);
+});
+
+// Read one by id
+router.get("/",async(req,res)=>{
+    try {
+        const student =await Student.findById(req.params.id);
+        if(!student) return res.status(404).send({message:"Studen not found"});
+        res.send(student);
+    } catch (err) {
+        res.status(404).send({error:"invalid ID"})
+    }
+});
+
+//UpDate
+router.put("/",async(req,res)=>{
+    try {
+        const student= await Student.findByIdAndUpdate(req.params.id,req.body,{new: true});
+        if(!student) return res.status(404).send({message: "Student not found"});
+        res.send(student);
+    } catch (err) {
+        res.status(400).send({error: "Invalid ID or data"});
+    }
+});
+
+//Delete
+router.delete("/:id", async(req,res)=>{
+    try {
+      const student =await Student.findByIdAndDelete(req.params.id);
+      if(!student) return res.status(404).send({message:"Student not found"});
+      res.send({message: "Student deleted successfully"});  
+    } catch (err) {
+        res.send(400).send({error:"Invalid ID"});
+    }
+});
+
+export default router;
 

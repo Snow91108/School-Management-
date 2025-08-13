@@ -1,20 +1,22 @@
 require("dotenv").config();       //load .env
 
-const express=require("express");
-const mongoose= require("mongoose");
+const mongoose = require("mongoose");
+
+import express, { json } from "express";
+import { connect } from "mongoose";
 
 const app= express();
-app.use(express.json());             //parse Json request bodies
+app.use(json());             //parse Json request bodies
 
 //connect to MongoDB
-mongoose.connect(process.env.Mongo_URI)
+connect(process.env.Mongo_URI)
 .then(()=> console.log("MongoDB Connected")
 .catch(err=>console.console.error("MongoDB connection error:", err))
 )
 
 // Register route files
-const studentRoutes =require("./students");
-const teacherRoutes =require("./teachers");
+import studentRoutes from "./students";
+import teacherRoutes from "./teachers";
 
 app.use("/students",studentRoutes);
 app.use("/teachers",teacherRoutes)
