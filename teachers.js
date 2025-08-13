@@ -1,6 +1,8 @@
-const express = require("express");
-const mongoose= require("mangoose");
-const router=express.Router();
+import express from "express"
+import mongoose from "mongoose";;
+const router = express.Router();
+const { model, models, Schema } = mongoose; // ✅ import model & models
+
 
 //Teacher Schema 
 const teacherSchema=new mongoose.Schema({
@@ -45,17 +47,23 @@ router.put("/",async(req, res)=>{
     try {
         const teacher =await Teacher.findByIdAndUpdate(req.params.id)
         if(!teacher)return res.status(404).send({message:"Teacher not found"});
-        res.
+        res.send(teacher);
     } catch (err) {
-        
+        res.status(404).send({error:"Invalid ID or Date"})
     }
-})
+});
+
+//Delete
+
+router.delete("/",async(req,res)=>{
+    try {
+        const teacher= await Teacher.findByIdAndDelete(req.params.id);
+        if(!teacher) return res.status(404).send({message:"Teacher not found"});
+        res.send({message:"Teacher deleted"});
+    } catch (err) {
+        res.status(404).send({error:"Invalid ID"});
+    }
+});
 
 
-
-
-
-
-
-
-module.exports = router;
+export default router;

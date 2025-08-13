@@ -1,17 +1,19 @@
-const express = require("express");
-const mongoose = require("mongoose");
-const router=express.Router();
+import express from "express";
+import mongoose from "mongoose";
+const router = express.Router();
+const { model, models, Schema } = mongoose; // ✅ import model & models
+
 
 
 //Student Schema
-const studentSchema= new Schema({
+const studentSchema= new mongoose.Schema({
     name:{type:String, required:true},
     class: String,
     regNo: Number
 },
 {timestamps: true});
 
-const Student =models.Student ||models("Student",studentSchema);
+const Student =models.Student ||model("Student",studentSchema);
 
 
 //Create
