@@ -1,4 +1,5 @@
 import dotenv from "dotenv";       //load .env
+dotenv.config();
 
 import mongoose from "mongoose"; //MongoDB ODM
 
@@ -7,6 +8,7 @@ import { connect } from "mongoose";
 
 const app= express();
 app.use(json());             //parse Json request bodies
+
 
 //connect to MongoDB
 connect(`${process.env.MONGODB_URI}`) // Make sure your .env file has MONGODB_URI set to the full connection string
@@ -25,5 +27,5 @@ app.get("/",(req, res)=>{
     res.send("School Management API is running")
 })
 
-const PORT=process.env.port || 3000;
+const PORT=process.env.PORT || 3000;
 app.listen(PORT,()=>console.log(`server running on port ${PORT}`));

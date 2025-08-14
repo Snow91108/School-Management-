@@ -7,7 +7,7 @@ const { model, models, Schema } = mongoose; // ✅ import model & models
 
 //Student Schema
 const studentSchema= new mongoose.Schema({
-    name:{type:String, required:true},
+    name:String,
     class: String,
     regNo: Number
 },
